@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Climate Companion - Track Your Carbon Footprint</title>
+    <meta name="description" content="Free, open-source carbon footprint calculator with transparent, science-based calculations. Track your climate impact and join our community." />
+    <meta name="keywords" content="carbon footprint, climate change, sustainability, open source, transparent, free" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#2d5a27" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+  </head>
+
+  <body>
+    <!-- Skip to main content for screen readers -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <div id="app">
+      <header class="app-header">
+        <div class="header-content">
+          <div class="header-main">
+            <div class="app-title">
+              <span class="app-icon">🌍</span>
+              <h1 data-i18n="app.title">Climate Companion</h1>
+            </div>
+            <p class="app-subtitle" data-i18n="app.subtitle">Your AI-powered personal carbon footprint tracker with ClimateBERT insights</p>
+          </div>
+
+          <div class="header-actions">
+            <!-- User info (shown when logged in) -->
+            <div id="user-info" class="user-info" style="display: none;">
+              <!-- User welcome message will be inserted here -->
+            </div>
+
+            <!-- Language selector -->
+            <div class="language-selector">
+              <button 
+                id="language-toggle" 
+                class="language-btn" 
+                aria-expanded="false"
+                aria-haspopup="true"
+                aria-controls="language-menu"
+                title="Select Language"
+              >
+                <span id="current-language" data-i18n="language.current">English</span>
+                <span class="dropdown-arrow">▼</span>
+              </button>
+              <div 
+                id="language-menu" 
+                class="language-menu" 
+                role="menu"
+                aria-hidden="true"
+              >
+                <button class="language-option active" data-lang="en" role="menuitem">
+                  <span class="flag">🇺🇸</span>
+                  <span data-i18n="language.english">English</span>
+                </button>
+                <div class="language-group-header">🇺🇬 Ugandan Languages (AI-Powered)</div>
+                <button class="language-option" data-lang="lg" role="menuitem">
+                  <span class="flag">��</span>
+                  <span data-i18n="language.luganda">Luganda</span>
+                </button>
+                <button class="language-option" data-lang="ach" role="menuitem">
+                  <span class="flag">🇺🇬</span>
+                  <span data-i18n="language.acholi">Acholi</span>
+                </button>
+                <button class="language-option" data-lang="luo" role="menuitem">
+                  <span class="flag">🇺🇬</span>
+                  <span data-i18n="language.luo">Dholuo</span>
+                </button>
+                <button class="language-option" data-lang="teo" role="menuitem">
+                  <span class="flag">🇺🇬</span>
+                  <span data-i18n="language.ateso">Ateso</span>
+                </button>
+                <div class="language-group-header">🌍 Other Languages</div>
+                <button class="language-option" data-lang="sw" role="menuitem">
+                  <span class="flag">🇹🇿</span>
+                  <span data-i18n="language.swahili">Kiswahili</span>
+                </button>
+                <button class="language-option" data-lang="fr" role="menuitem">
+                  <span class="flag">🇫🇷</span>
+                  <span data-i18n="language.french">Français</span>
+                </button>
+                <button class="language-option" data-lang="ar" role="menuitem">
+                  <span class="flag">🇸🇦</span>
+                  <span data-i18n="language.arabic">العربية</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" role="main">
+        <!-- Welcome Section (for new users) -->
+        <section id="welcome-section" class="welcome-section" style="display: none;">
+          <div class="welcome-content">
+            <div class="welcome-header">
+              <div class="welcome-logo">
+                <span class="logo-icon">🌍</span>
+                <h1>Climate Companion</h1>
+              </div>
+              <h2>Track Your Carbon Footprint with Confidence</h2>
+              <p class="mission-statement">
+                We believe in <strong>accurate</strong>, <strong>free</strong>, and <strong>transparent</strong> carbon reporting. 
+                Our open-source platform empowers communities with reliable climate data.
+              </p>
+            </div>
+
+            <div class="trust-indicators">
+              <div class="trust-item">
+                <span class="trust-icon">🔬</span>
+                <span class="trust-text">Scientific Accuracy</span>
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon">🆓</span>
+                <span class="trust-text">Always Free</span>
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon">📖</span>
+                <span class="trust-text">Open Source</span>
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon">🔍</span>
+                <span class="trust-text">Transparent Methods</span>
+              </div>
+            </div>
+
+            <div class="value-proposition">
+              <h3>Your Climate Journey Starts Here</h3>
+              <p>Get personalized insights, track your progress, and join a community committed to climate action.</p>
+            </div>
+
+            <div class="welcome-options">
+              <button id="ai-onboarding-btn" class="cta-button primary">
+                <span class="btn-icon">🌱</span>
+                <span class="btn-text">
+                  <strong>Meet Green, Your AI Climate Guide</strong>
+                  <small>Personalized carbon assessment in 2 minutes</small>
+                </span>
+              </button>
+              <button id="traditional-signup-btn" class="cta-button secondary">
+                <span class="btn-icon">📋</span>
+                <span class="btn-text">
+                  <strong>Use Traditional Forms</strong>
+                  <small>Step-by-step manual setup</small>
+                </span>
+              </button>
+              <button id="show-faq-btn" class="cta-button tertiary">
+                <span class="btn-icon">❓</span>
+                <span class="btn-text">
+                  <strong>Common Questions</strong>
+                  <small>Learn about our transparent approach</small>
+                </span>
+              </button>
+            </div>
+
+            <div class="welcome-footer">
+              <button id="continue-without-account" class="link-button">
+                Explore the calculator first
+              </button>
+              <div class="open-source-note">
+                <small>
+                  <span class="github-icon">⭐</span>
+                  Open source project • Built for communities • Privacy first
+                </small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AI Onboarding Panel -->
+        <section id="ai-onboarding-panel" class="content-panel" style="display: none;">
+          <div id="ai-onboarding-content">
+            <!-- Green AI content will be loaded here -->
+          </div>
+        </section>
+
+        <!-- FAQ Panel -->
+        <section id="faq-panel" class="content-panel" style="display: none;">
+          <div class="faq-navigation">
+            <button id="faq-back-btn" class="back-button">
+              <span class="back-icon">←</span>
+              <span>Back to Welcome</span>
+            </button>
+          </div>
+          <div id="faq-content">
+            <!-- FAQ content will be loaded here -->
+          </div>
+        </section>
+
+        <!-- Navigation tabs -->
+        <nav class="main-nav" role="tablist" aria-label="Main navigation">
+          <button 
+            role="tab" 
+            aria-selected="true" 
+            aria-controls="calculator-panel" 
+            id="calculator-tab"
+            class="tab-btn active"
+            data-tab="calculator"
+            title="Carbon Calculator"
+          >
+            <span class="tab-icon">🧮</span>
+            <span data-i18n="nav.calculator">Calculator</span>
+          </button>
+          <button 
+            role="tab" 
+            aria-selected="false" 
+            aria-controls="dashboard-panel" 
+            id="dashboard-tab"
+            class="tab-btn"
+            data-tab="dashboard"
+            title="Dashboard"
+          >
+            <span class="tab-icon">📊</span>
+            <span data-i18n="nav.dashboard">Dashboard</span>
+          </button>
+          <button 
+            role="tab" 
+            aria-selected="false" 
+            aria-controls="community-panel" 
+            id="community-tab"
+            class="tab-btn"
+            data-tab="community"
+            title="Community"
+          >
+            <span class="tab-icon">👥</span>
+            <span data-i18n="nav.community">Community</span>
+          </button>
+        </nav>
+
+        <!-- Content panels -->
+        <div class="content-panels">
+          <!-- Calculator Panel -->
+          <section 
+            id="calculator-panel" 
+            role="tabpanel" 
+            aria-labelledby="calculator-tab"
+            class="content-panel active"
+          >
+            <div id="calculator-content">
+              <!-- Calculator content will be loaded here -->
+            </div>
+          </section>
+
+          <!-- Dashboard Panel -->
+          <section 
+            id="dashboard-panel" 
+            role="tabpanel" 
+            aria-labelledby="dashboard-tab"
+            class="content-panel"
+            hidden
+          >
+            <div id="dashboard-content">
+              <!-- Dashboard content will be loaded here -->
+            </div>
+          </section>
+
+          <!-- Community Panel -->
+          <section 
+            id="community-panel" 
+            role="tabpanel" 
+            aria-labelledby="community-tab"
+            class="content-panel"
+            hidden
+          >
+            <div id="community-content">
+              <!-- Community content will be loaded here -->
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <div class="footer-content">
+          <p data-i18n="footer.open_source">🌱 Open source project for climate action</p>
+          <p data-i18n="footer.free_tool">♻️ Free tool for communities worldwide</p>
+          <p><small>Powered by ClimateBERT AI • Built with transparency</small></p>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
